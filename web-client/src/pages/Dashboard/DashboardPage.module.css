@@ -1,0 +1,18 @@
+.dashboard {
+  width: 100%;
+}
+
+/* Ensure tables are visible */
+.dashboard :global(.ant-table) {
+  min-width: 100%;
+}
+
+.dashboard :global(.ant-table-thead > tr > th),
+.dashboard :global(.ant-table-tbody > tr > td) {
+  padding: 8px 12px !important;
+}
+
+/* Fix for empty state */
+.dashboard :global(.ant-empty-normal) {
+  margin: 20px 0;
+}

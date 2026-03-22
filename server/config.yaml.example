@@ -1,0 +1,20 @@
+server:
+  port: 8080
+  read_timeout: 15
+  write_timeout: 15
+
+database:
+  host: localhost
+  port: 3306
+  user: root
+  password: YOUR_PASSWORD_HERE
+  dbname: vibe_view
+  sslmode: disable
+
+jwt:
+  secret: YOUR_SECRET_HERE
+  expire_time: 24h
+
+log:
+  level: info
+  format: json

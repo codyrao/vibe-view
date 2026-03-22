@@ -1,0 +1,15 @@
+{
+  "name": "vibe-view",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "npm run dev:server & npm run dev:web & npm run dev:agent",
+    "dev:server": "cd server && go run cmd/server/main.go",
+    "dev:web": "cd web-client && npm run dev",
+    "dev:agent": "docker-compose up -d agent-link-claude",
+    "start": "docker-compose up -d",
+    "stop": "docker-compose down",
+    "build": "cd server && go build -o ./bin/vibe-view-server ./cmd/server",
+    "clean": "rm -rf server/bin && docker-compose down -v"
+  }
+}

@@ -1,0 +1,47 @@
+# Build stage: compile agent-link
+FROM golang:1.23-alpine AS builder
+
+RUN apk add --no-cache git
+
+WORKDIR /build
+COPY go.mod go.sum ./
+RUN go mod download
+
+COPY cmd/ ./cmd/
+RUN CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -ldflags="-s -w" -o agent-link ./cmd/
+
+# ── Runtime stage ──────────────────────────────────────────────────────────────
+FROM node:20-alpine
+
+# Install claude-code-mcp globally so npx resolves it quickly
+RUN npm install -g @leo000001/claude-code-mcp
+
+# Copy agent-link binary
+COPY --from=builder /build/agent-link /usr/local/bin/agent-link
+
+WORKDIR /workspace
+
+# Usage:
+#   docker run --rm \
+#     -e ANTHROPIC_API_KEY=sk-ant-... \
+#     -e APP_SERVER=http://host.docker.internal:8080 \
+#     -e APP_AGENT_ID=1 \
+#     -e APP_USERNAME=admin \
+#     -e APP_PASSWORD=admin123 \
+#     -e APP_WORKSPACE=/workspace \
+#     -v $(pwd):/workspace \
+#     vibe-agent
+#
+# Or without pre-installing the MCP package (uses npx):
+#   - just works as-is since npx fetches @leo000001/claude-code-mcp automatically
+#
+# Local build:
+#   cd agent-link && go mod tidy && go build -o agent-link ./cmd/
+#   ANTHROPIC_API_KEY=sk-ant-... ./agent-link \
+#     --server http://localhost:8080 \
+#     --agent-id 1 \
+#     --username admin --password admin123 \
+#     --workspace /path/to/project
+
+ENTRYPOINT ["agent-link"]
+CMD ["--help"]

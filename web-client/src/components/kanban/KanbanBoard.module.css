@@ -1,0 +1,149 @@
+.kanbanBoard {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.boardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  padding: 0 4px;
+}
+
+.boardHeader h4 {
+  margin: 0;
+}
+
+.columnsContainer {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  flex: 1;
+  padding-bottom: 16px;
+}
+
+.column {
+  flex: 1;
+  min-width: 280px;
+  max-width: 350px;
+  background: var(--bg-color-secondary);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  transition: background-color 0.3s;
+}
+
+.column:hover {
+  background: var(--bg-color);
+}
+
+.columnHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.columnHeader h5 {
+  margin: 0;
+}
+
+.columnContent {
+  flex: 1;
+  padding: 12px;
+  overflow-y: auto;
+  min-height: 200px;
+}
+
+.taskCard {
+  margin-bottom: 12px;
+  cursor: grab;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.taskCard:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.taskCard:active {
+  cursor: grabbing;
+}
+
+.taskCard :global(.ant-card-body) {
+  padding: 12px;
+}
+
+.taskHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.cardActions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.taskCard:hover .cardActions {
+  opacity: 1;
+}
+
+.priorityTag {
+  font-size: 10px;
+  padding: 0 4px;
+}
+
+.dragIcon {
+  color: var(--text-color-secondary);
+  font-size: 12px;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.taskCard:hover .dragIcon {
+  opacity: 1;
+}
+
+.taskTitle {
+  margin: 0 0 8px 0 !important;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.taskDescription {
+  font-size: 12px;
+  color: var(--text-color-secondary);
+  margin: 0 0 8px 0;
+  line-height: 1.4;
+}
+
+.taskFooter {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.taskDate {
+  font-size: 11px;
+  color: var(--text-color-secondary);
+}
+
+.emptyState {
+  padding: 24px 0;
+}
+
+/* Dragging state */
+.taskCard.dragging {
+  opacity: 0.5;
+}
+
+.column.dragOver {
+  background: var(--bg-color);
+  border: 2px dashed var(--primary-color);
+}

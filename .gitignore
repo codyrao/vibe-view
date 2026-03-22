@@ -1,0 +1,49 @@
+# Credentials and secrets
+config.yaml
+*.yaml.local
+.env
+.env.*
+!.env.example
+
+# Executables
+*.exe
+*.dll
+*.so
+*.dylib
+
+# Logs
+*.log
+logs/
+
+# Build outputs
+server/bin/
+web-client/dist/
+web-client/node_modules/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local omc cache
+.omc/
+
+# Temporary files
+*.tmp
+*.bak
+*.cache
+
+# Docker volumes (if using)
+docker-compose.override.yml
+
+# Compiled binary backups
+*_backup*
+*_old*
+server_new*.exe
+vibe-view-server.exe

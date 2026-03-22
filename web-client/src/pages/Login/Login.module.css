@@ -1,0 +1,75 @@
+.loginContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 16px;
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
+
+.loginCard {
+  width: 100%;
+  max-width: 400px;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.loginCard :global(.ant-card-body) {
+  padding: 24px;
+}
+
+.loginHeader {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.loginHeader h1 {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-color);
+  margin: 0;
+  word-break: break-word;
+}
+
+.loginOptions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.loginOptions a {
+  color: var(--primary-color);
+}
+
+.loginOptions a:hover {
+  color: color-mix(in srgb, var(--primary-color), white 20%);
+}
+
+/* Mobile responsive adjustments */
+@media (max-width: 480px) {
+  .loginContainer {
+    padding: 12px;
+    align-items: flex-start;
+    padding-top: 40px;
+  }
+
+  .loginCard {
+    max-width: 100%;
+  }
+
+  .loginCard :global(.ant-card-body) {
+    padding: 20px 16px;
+  }
+
+  .loginHeader {
+    margin-bottom: 20px;
+  }
+
+  .loginHeader h1 {
+    font-size: 18px;
+  }
+}

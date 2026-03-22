@@ -1,0 +1,42 @@
+# Build agent-link container with Codex CLI
+FROM quay.io/centos/centos:stream8
+
+LABEL maintainer="vibe-view"
+LABEL description="Agent Link with OpenAI Codex CLI"
+
+# Install common tools and dependencies
+RUN dnf -y update && dnf -y install \
+    git \
+    wget \
+    curl \
+    make \
+    gcc \
+    gcc-c++ \
+    kernel-devel \
+    && dnf clean all
+
+# Install Go 1.23
+RUN wget https://go.dev/dl/go1.23.linux-amd64.tar.gz && \
+    tar -C /usr/local -xzf go1.23.linux-amd64.tar.gz && \
+    rm go1.23.linux-amd64.tar.gz
+ENV PATH="/usr/local/go/bin:${PATH}"
+ENV GOPATH="/root/go"
+ENV GO111MODULE="on"
+
+# Install Node.js 20
+RUN curl -fsSL https://rpm.nodesource.com/setup_20.x | bash - && \
+    dnf -y install nodejs && \
+    dnf clean all
+
+# Install Python 3.9+ (already included in Stream8)
+RUN dnf -y install python3 python3-pip && \
+    dnf clean all
+
+# Install Codex CLI via npm
+RUN npm install -g @openai/codex
+
+# Create workspace directory
+WORKDIR /workspace
+
+# Default command
+CMD ["/bin/bash"]

@@ -1,0 +1,112 @@
+version: '3.8'
+
+services:
+  # MySQL Database
+  mysql:
+    image: mysql:8.0
+    container_name: vibe-view-mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: vibe_view
+      MYSQL_USER: vibeview
+      MYSQL_PASSWORD: vibeview_password
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./mysql/init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - vibe-view-network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Go Backend Server
+  server:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    container_name: vibe-view-server
+    restart: always
+    ports:
+      - "8080:8080"
+    environment:
+      - DATABASE_HOST=mysql
+      - DATABASE_PORT=3306
+      - DATABASE_USER=vibeview
+      - DATABASE_PASSWORD=vibeview_password
+      - DATABASE_NAME=vibe_view
+      - JWT_SECRET=your-secret-key-change-in-production
+      - SERVER_PORT=8080
+    depends_on:
+      mysql:
+        condition: service_healthy
+    volumes:
+      - ./server/config.yaml:/app/config.yaml
+    networks:
+      - vibe-view-network
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # Web Client (React + Nginx)
+  web-client:
+    build:
+      context: ./web-client
+      dockerfile: Dockerfile
+    container_name: vibe-view-web-client
+    restart: always
+    ports:
+      - "80:80"
+    environment:
+      - VITE_API_BASE_URL=http://localhost:8080
+      - VITE_WS_URL=ws://localhost:8080/ws
+    depends_on:
+      - server
+    networks:
+      - vibe-view-network
+
+  # Agent Link - Claude (optional)
+  agent-link-claude:
+    build:
+      context: ./agent-link
+      dockerfile: Dockerfile.claude
+    container_name: vibe-view-agent-claude
+    restart: unless-stopped
+    volumes:
+      - agent_workspace:/workspace
+    networks:
+      - vibe-view-network
+    environment:
+      - AGENT_TYPE=claude
+    profiles:
+      - agent
+
+  # Agent Link - Codex (optional)
+  agent-link-codex:
+    build:
+      context: ./agent-link
+      dockerfile: Dockerfile.codex
+    container_name: vibe-view-agent-codex
+    restart: unless-stopped
+    volumes:
+      - agent_workspace:/workspace
+    networks:
+      - vibe-view-network
+    environment:
+      - AGENT_TYPE=codex
+    profiles:
+      - agent
+
+networks:
+  vibe-view-network:
+    driver: bridge
+
+volumes:
+  mysql_data:
+  agent_workspace:
